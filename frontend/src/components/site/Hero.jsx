@@ -49,23 +49,24 @@ export default function Hero() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_40%,rgba(230,0,0,0.15),transparent_60%)]" />
       </motion.div>
 
-      {/* Top badge row */}
-      <motion.div
-        initial={{ opacity: 0, y: -12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.5, duration: 0.8 }}
-        className="absolute top-24 md:top-28 left-0 right-0 z-10 mx-auto max-w-[1400px] px-6 md:px-10 flex items-center justify-between text-[11px] tracking-[0.25em] uppercase text-white/60 font-medium"
-      >
-        <span data-testid="hero-badge-left">·  Est. Cobertura Nacional</span>
-        <span className="hidden md:inline">Certified ADAS · Cristal Homologado</span>
-        <span data-testid="hero-badge-right">Chapter 01 / 07</span>
-      </motion.div>
-
       {/* Center content */}
       <motion.div
         style={{ opacity: opacityText }}
-        className="relative z-10 h-full max-w-[1400px] mx-auto px-6 md:px-10 flex flex-col justify-end pb-24 md:pb-32"
+        className="relative z-10 h-full max-w-[1400px] mx-auto px-6 md:px-10 flex flex-col justify-between pt-24 md:pt-28 pb-16 md:pb-24"
       >
+        {/* Top badge row */}
+        <motion.div
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.5, duration: 0.8 }}
+          className="flex items-center justify-between text-[11px] tracking-[0.25em] uppercase text-white/60 font-medium"
+        >
+          <span data-testid="hero-badge-left">·  Est. Cobertura Nacional</span>
+          <span className="hidden md:inline">Certified ADAS · Cristal Homologado</span>
+          <span data-testid="hero-badge-right">Chapter 01 / 07</span>
+        </motion.div>
+
+        <div className="mt-auto">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -80,7 +81,7 @@ export default function Hero() {
           variants={lineParent}
           initial="hidden"
           animate="show"
-          className="font-display font-black tracking-[-0.045em] leading-[0.9] text-[16vw] md:text-[10.5vw] lg:text-[9vw] max-w-[1400px]"
+          className="font-display font-black tracking-[-0.045em] leading-[0.9] text-[14vw] md:text-[9.5vw] lg:text-[8.2vw] max-w-[1400px]"
           data-testid="hero-title"
         >
           {LINES.map((line, i) => (
@@ -149,9 +150,8 @@ export default function Hero() {
             </a>
           </motion.div>
         </div>
+        </div>
       </motion.div>
-
-      {/* Bottom scroll cue */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

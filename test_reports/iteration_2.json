@@ -1,0 +1,47 @@
+{
+  "summary": "Iteration 2 verification of Glass Talleres. Hero badge/title overlap bug is FIXED across all three viewports (1920x900, 1440x900, 375x800). All hero testids render, scroll cue visible. Backend endpoints pass (3/3 pytest). /api/chat now streams real GPT-5.2 deltas in Spanish (350 chars sample reply about impact repair). Booking form E2E works: success toast fires and form clears. No console errors.",
+  "tested_scope": ["frontend", "backend", "integration"],
+  "bug_fix_verification": {
+    "hero_badge_title_overlap": {
+      "status": "FIXED",
+      "measurements": {
+        "1920x900": {"badge_bottom_y": 128.5, "title_top_y": 254.9, "gap_px": 126.4},
+        "1440x900": {"badge_bottom_y": 128.5, "title_top_y": 361.2, "gap_px": 232.7},
+        "375x800":  {"badge_bottom_y": 129.0, "title_top_y": 249.2, "gap_px": 120.2}
+      },
+      "notes": "Badges moved into flex column (mt-auto pushes remaining content down). H1 clamp reduced to text-[14vw] md:text-[9.5vw] lg:text-[8.2vw]. Visually confirmed via screenshots on all three viewports — clear vertical gap between badge row and 'Especialistas' line 1."
+    }
+  },
+  "passed": [
+    "Hero overlap fix visible & measured on 1920x900 (gap 126px), 1440x900 (gap 233px), 375x800 (gap 120px)",
+    "Hero testids present: hero-badge-left, hero-badge-right, hero-title, hero-subtitle, hero-book-btn, hero-quote-btn, hero-call-btn, hero-whatsapp-btn",
+    "Scroll cue visible at hero bottom",
+    "GET /api/ -> 200 {service:'Glass Talleres', status:'online'}",
+    "POST /api/bookings -> 200, record returned and persisted; GET /api/bookings includes it",
+    "POST /api/chat -> 200 text/event-stream, multiple delta events, no error events (GPT-5.2 real reply)",
+    "GET /api/chat/history/{session_id} -> 200 with persisted user + assistant messages",
+    "Chat widget E2E: chat-toggle opens chat-panel, chat-input+chat-send stream real 350-char Spanish assistant reply into chat-msg-2",
+    "Booking form E2E: filled input-name/phone/vehicle, submit-booking clicked -> sonner success toast 'Cita solicitada. Te llamaremos en menos de 30 min.' displayed and form cleared",
+    "No JS console errors (only a benign framer-motion scroll offset warning)"
+  ],
+  "failed": [],
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "critical_code_review_comments": [
+    "Hero.jsx line 69: <div className=\"mt-auto\"> is a direct child of a flex-col with justify-between — mt-auto here is redundant (justify-between already pushes it to the end). Cosmetic only, keep as-is.",
+    "Hero.jsx framer-motion useScroll produces a console warning: 'Please ensure that the container has a non-static position, like relative, fixed, or absolute...'. The <section> is `relative` so this is a spurious warning from motion in ref-based useScroll setup — safe to ignore or pass `layoutEffect:false`.",
+    "server.py: CORSMiddleware allow_origins currently reads env CORS_ORIGINS or '*' but combined with allow_credentials=True this is invalid per CORS spec (browsers block credential requests when origin is '*'). Not currently affecting anything because frontend does not send credentials, but worth tightening."
+  ],
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/iteration_2_pytest.xml"
+  ],
+  "updated_files": ["/app/backend/tests/backend_test.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "none required (no auth in this app)",
+  "seed_data_creation": "One test booking (TEST_Iter2 User / +34600111222 / BMW Serie 3) and one E2E booking (TEST Iter2 Client / +34611222333 / Audi A4 2021) created in db.bookings; two chat sessions (TEST_iter2_*) in db.chat_history.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "action_items": [],
+  "context_for_next_testing_agent": "Hero overlap fix verified on 3 viewports. Chat is fully working end-to-end with real GPT-5.2 responses (EMERGENT_LLM_KEY has credits). Backend test file at /app/backend/tests/backend_test.py can be reused for regression."
+}
