@@ -1,0 +1,25 @@
+{
+  "summary": "First-finish smoke test of Glass Talleres full stack. All 13 home sections render, all hero+nav CTAs present, contact booking form submits successfully with success state (form cleared) and record persisted to Mongo. Backend endpoints /api/, /api/bookings (POST+GET), /api/quotes POST, /api/chat SSE, /api/chat/history all return 200 with expected shapes. Chat SSE streams real Spanish delta content from GPT-5.2 (EMERGENT_LLM_KEY has balance and works). FAQ accordion, testimonial dots, before/after slider, and chat widget UI all functional. No console errors.",
+  "tested_scope": ["frontend", "backend", "integration"],
+  "passed": [
+    "GET /api/ -> 200 {service:'Glass Talleres', status:'online'}",
+    "POST /api/bookings -> 200, record persisted; GET /api/bookings returns list including new booking",
+    "POST /api/quotes -> 200 with generated id + timestamp",
+    "POST /api/chat -> HTTP/2 200, content-type text/event-stream, valid SSE 'data: {\"delta\": ...}' events streamed",
+    "GET /api/chat/history/{session_id} -> 200 returns persisted user message",
+    "Home page loads: home-page, hero-section, services-section, manifesto-section, process-section, adas-section, vehicles-section, beforeafter-section, testimonials-section, faq-section, contact-section, site-footer, marquee-section all present",
+    "CTAs render: nav-book-btn, hero-book-btn, hero-quote-btn, hero-call-btn, hero-whatsapp-btn",
+    "Booking form flow: filled input-name/phone/vehicle, submit-booking clicked -> success toast text detected and form cleared",
+    "FAQ accordion: faq-item-0 clickable",
+    "Testimonials: testimonial-dot-2 clickable",
+    "Before/After: beforeafter-slider present and visible",
+    "Chat widget: chat-toggle opens chat-panel, chat-input + chat-send trigger request, assistant streamed reply rendered (409 chars, Spanish reply from GPT-5.2)",
+    "No JS console errors"
+  ],
+  "failed": [],
+  "action_items": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "retest_needed": false,
+  "full_testing_deferred": true,
+  "notes": "EMERGENT_LLM_KEY actually returned real streamed LLM output (not budget-error as anticipated in review request) — chat is fully functional end-to-end."
+}
